@@ -1,0 +1,11 @@
+<library path="my_study">
+  <class name="my_study/Swing" type="my_study::Swing" base_class_type="horus_generator_core::Generator">
+    <description>Swings one joint around the place where it is, until it is cancelled.</description>
+  </class>
+  <class name="my_study/MvcMean" type="my_study::MvcMean" base_class_type="horus_calibration_core::ScalarCalibration">
+    <description>The maximum of a muscle as its highest mean over a window.</description>
+  </class>
+  <class name="my_study/SameHeading" type="my_study::SameHeading" base_class_type="horus_estimators::JointAnglesMethod">
+    <description>Joint angles without the headings of the sensors.</description>
+  </class>
+</library>

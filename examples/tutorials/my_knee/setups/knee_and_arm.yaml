@@ -1,0 +1,17 @@
+title: Knee and arm
+description: Two devices, the knee of the guide and the simulated arm, with one operator and one emergency stop.
+base: my_knee
+
+devices:
+  arm:    # the second device, next to my_knee
+    package: horus_sim
+    description: urdf/arm.urdf.xacro
+    controllers: [config/arm_controllers.yaml, config/arm_safety_controller.yaml]
+    behaviors: [config/arm_behaviors.yaml]
+
+protocols:
+  files: [trees/knee_and_arm.xml]
+  start:
+    - Home
+    - KneeOnly
+    - Both: {needs: [/devices/my_knee/calibration/strap_zero]}

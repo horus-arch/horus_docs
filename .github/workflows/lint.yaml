@@ -1,0 +1,32 @@
+# Lint: the pre-commit checks of .pre-commit-config.yaml on every change.
+name: lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The horus-ruff hook comes from the horus repo. While horus is private, git reads it with the
+      # HORUS_READ_TOKEN secret; once horus is public this step does nothing and can be removed.
+      - name: Let git read the horus repo
+        env:
+          TOKEN: ${{ secrets.HORUS_READ_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            git config --global url."https://x-access-token:${TOKEN}@github.com/horus-arch/horus".insteadOf "https://github.com/horus-arch/horus"
+          fi
+      - name: Install the format tools
+        run: pip install ruff==0.8.6
+      - uses: pre-commit/action@v3.0.1

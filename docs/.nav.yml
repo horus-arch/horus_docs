@@ -1,0 +1,10 @@
+nav:
+  - Home: index.md
+  - Getting Started: getting_started
+  - Concepts: concepts
+  - Set Up Your Device: your_device
+  - Tutorials: tutorials
+  - Configuration & Development: configuration_and_development
+  - Community: community
+  - Devices Using HORUS: devices_using
+  - About & Contact: about_and_contact

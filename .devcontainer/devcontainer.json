@@ -1,0 +1,18 @@
+{
+  "name": "HORUS Docs",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "args": { "user": "${localEnv:USER}", "uid": "1000" }
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/docs,type=bind",
+  "workspaceFolder": "/docs",
+  "mounts": ["source=${localWorkspaceFolder}/../horus,target=/horus,type=bind"],
+  "forwardPorts": [8000],
+  "postStartCommand": "echo 'Preview: mkdocs serve --dev-addr 0.0.0.0:8000'",
+  "customizations": {
+    "vscode": {
+      "extensions": ["streetsidesoftware.code-spell-checker", "redhat.vscode-yaml"]
+    }
+  }
+}

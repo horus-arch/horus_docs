@@ -1,0 +1,10 @@
+# The behaviors of this study, next to those of the device.
+/**/generator_server:
+  ros__parameters:
+    behaviors: [home, walk, manual, swing]    # those of the device that are used, and the new one
+
+    swing:
+      generator: my_study/Swing
+      joint: right_knee_sagittal
+      amplitude: 0.1    # [rad]
+      period: 3.0       # [s]

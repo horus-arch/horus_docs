@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!-- The protocols: each is a list of steps (see horus_bt). -->
+<root BTCPP_format="4">
+
+  <BehaviorTree ID="Home">
+    <ExecuteBehavior behavior="home"/>
+  </BehaviorTree>
+
+  <!-- Five curls, from home and back. -->
+  <BehaviorTree ID="Curl">
+    <Sequence>
+      <ExecuteBehavior behavior="home"/>
+      <AtPose pose="right_knee_sagittal=0.0" tolerance="0.05"/>
+      <ExecuteBehavior behavior="curl" inputs="cycles=5"/>
+      <ExecuteBehavior behavior="home"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <!-- The operator moves the knee by hand, and the calibration collects how far it goes. -->
+  <BehaviorTree ID="KneeRange">
+    <Parallel success_count="1" failure_count="1">
+      <Calibrate node="/devices/my_knee/calibration" calibration="knee_range"/>
+      <ExecuteBehavior behavior="manual"/>
+    </Parallel>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Manual">
+    <ExecuteBehavior behavior="manual"/>
+  </BehaviorTree>
+
+  <!-- Runs by itself when Curl failed. -->
+  <BehaviorTree ID="GoHome">
+    <RetryUntilSuccessful num_attempts="2">
+      <ExecuteBehavior behavior="home"/>
+    </RetryUntilSuccessful>
+  </BehaviorTree>
+
+</root>

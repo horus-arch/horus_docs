@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<root BTCPP_format="4">
+
+  <!-- Home, walk slowly, let the knee swing, home. -->
+  <BehaviorTree ID="MyTrial">
+    <Sequence>
+      <ExecuteBehavior behavior="home"/>
+      <AtPose pose="right_knee_sagittal=0.1 left_knee_sagittal=0.1" tolerance="0.05"/>
+      <ExecuteBehavior behavior="walk" speed="0.5" duration="6"/>
+      <ExecuteBehavior behavior="home"/>
+      <ExecuteBehavior behavior="swing" inputs="amplitude=0.2" duration="6"/>
+      <ExecuteBehavior behavior="home"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <!-- What brings the device back when MyTrial fails. -->
+  <BehaviorTree ID="BackHome">
+    <ExecuteBehavior behavior="home"/>
+  </BehaviorTree>
+
+</root>

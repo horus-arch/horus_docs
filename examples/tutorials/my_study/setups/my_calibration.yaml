@@ -1,0 +1,12 @@
+title: My calibration
+description: The study, with the maximum of a muscle as a mean and not as one sample.
+base: my_study
+
+settings:
+  /human/emg:
+    calibrations: [mvc]
+    mvc:
+      type: my_study/MvcMean    # the calibration of this package
+      window: 500               # its own setting [samples]
+      duration: 5.0
+      hint: Contract as hard as you can, and hold it.

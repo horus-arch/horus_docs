@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<robot name="my_knee" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- The links and the joints. -->
+  <xacro:include filename="my_knee_model.urdf"/>
+
+  <!-- The driver, and what it gives and takes for each joint. -->
+  <ros2_control name="my_knee" type="system">
+    <hardware>
+      <plugin>my_knee/KneeSystem</plugin>
+      <param name="address">127.0.0.1</param>
+      <param name="port">5005</param>
+    </hardware>
+    <joint name="right_knee_sagittal">
+      <param name="zero">12.0</param>    <!-- what the encoder says when the knee is straight [deg] -->
+      <param name="sign">-1</param>      <!-- the encoder counts extension as positive -->
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <!-- The load cell in the strap of the shank: tied to no joint. -->
+    <sensor name="strap">
+      <state_interface name="force.z"/>
+    </sensor>
+  </ros2_control>
+
+</robot>

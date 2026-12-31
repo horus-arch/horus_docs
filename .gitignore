@@ -1,0 +1,10 @@
+site/
+macros/cache/
+/src/
+.venv*/
+__pycache__/
+# generated from the horus code by macros/main.py
+docs/api/
+docs/configuration_and_development/contract.*
+docs/configuration_and_development/packages/
+docs/configuration_and_development/interfaces/

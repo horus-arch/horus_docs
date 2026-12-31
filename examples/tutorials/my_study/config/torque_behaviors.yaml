@@ -1,0 +1,33 @@
+# What the joints in torque add to the behaviors of the device, which are read first.
+/**/generator_server:
+  ros__parameters:
+    behaviors: [home, walk, manual, help]
+
+    # Every behavior that names no controllers gives positions, and these two turn them into torques.
+    controllers: [pid_controller, gravity_compensation]
+    output: pid_controller
+
+    # This one gives torques itself: a soft pull towards the curves of a walk.
+    help:
+      generator: horus_generators/Guide
+      controllers: [gravity_compensation]    # it still carries the weight
+      output: gravity_compensation
+      level: 0.5                             # the share of the pull, 0 to 1
+      period: 4.0
+      curves: [hip, knee, ankle]
+      hip: {values: [0.52, 0.44, 0.26, 0.09, -0.09, -0.17, -0.09, 0.17, 0.44, 0.56]}
+      knee: {values: [0.09, 0.26, 0.26, 0.14, 0.09, 0.21, 0.61, 1.05, 0.87, 0.35]}
+      ankle: {values: [0.0, -0.09, 0.05, 0.14, 0.17, 0.09, -0.26, -0.14, 0.0, 0.03]}
+      joints:
+        - right_hip_sagittal
+        - right_knee_sagittal
+        - right_ankle_sagittal
+        - left_hip_sagittal
+        - left_knee_sagittal
+        - left_ankle_sagittal
+      right_hip_sagittal: {curve: hip, phase: 0.0, stiffness: 80.0, damping: 25.0}
+      right_knee_sagittal: {curve: knee, phase: 0.0, stiffness: 50.0, damping: 8.0}
+      right_ankle_sagittal: {curve: ankle, phase: 0.0, stiffness: 15.0, damping: 1.0}
+      left_hip_sagittal: {curve: hip, phase: 0.5, stiffness: 80.0, damping: 25.0}
+      left_knee_sagittal: {curve: knee, phase: 0.5, stiffness: 50.0, damping: 8.0}
+      left_ankle_sagittal: {curve: ankle, phase: 0.5, stiffness: 15.0, damping: 1.0}

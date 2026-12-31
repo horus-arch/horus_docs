@@ -1,0 +1,24 @@
+title: Only my EMG
+description: The sensor of this study on a person, without a device.
+
+sensors:
+  emg: {package: my_study, executable: emg_driver.py, config: config/emg.yaml}
+
+human: [model, emg]    # the body of the subject, and the activation of the muscles
+
+protocols:
+  files:
+    - $(find-pkg-share horus_bt)/trees/record.xml    # of HORUS: Record
+    - trees/my_sensors.xml                           # our own
+  start: [Record, TenSeconds]
+
+settings:
+  /horus/supervisor: {critical: [/sensors/emg]}    # no recording without it
+
+  /human/emg:
+    source: /sensors/emg/emg
+    calibrations: [mvc]
+    mvc:
+      type: horus_human/EmgMvc
+      duration: 3.0
+      hint: Contract the muscle as hard as you can, and hold it.

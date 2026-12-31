@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<root BTCPP_format="4">
+
+  <BehaviorTree ID="Home">
+    <ExecuteBehavior behavior="home"/>
+  </BehaviorTree>
+
+  <!-- The device leads: stiff, it goes where the curve goes. -->
+  <BehaviorTree ID="Walk">
+    <Sequence>
+      <ExecuteBehavior behavior="home"/>
+      <ExecuteBehavior behavior="walk" duration="8"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <!-- The person leads: a soft pull towards the same curve, less the second time. -->
+  <BehaviorTree ID="Help">
+    <Sequence>
+      <ExecuteBehavior behavior="home"/>
+      <ExecuteBehavior behavior="help" inputs="level=0.8" duration="8"/>
+      <ExecuteBehavior behavior="help" inputs="level=0.4" duration="8"/>
+    </Sequence>
+  </BehaviorTree>
+
+</root>

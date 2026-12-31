@@ -1,0 +1,8 @@
+# Pinned: CI builds exactly what a developer machine builds.
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+mkdocs-awesome-nav==3.3.0
+mkdocs-macros-plugin==1.5.0
+pymdown-extensions==13.1.2
+# For scripts/add_image.py only (not needed to build the site).
+pillow==13.0.0

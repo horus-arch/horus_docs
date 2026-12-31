@@ -1,0 +1,6 @@
+nav:
+  - index.md
+  - The Contract of a Device: contract.md
+  - Packages: packages
+  - Interfaces: interfaces
+  - C++ API: api.md

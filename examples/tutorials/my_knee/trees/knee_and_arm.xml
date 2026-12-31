@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!-- With two devices every step says which one it moves. -->
+<root BTCPP_format="4">
+
+  <BehaviorTree ID="Home">
+    <Parallel>
+      <ExecuteBehavior device="my_knee" behavior="home"/>
+      <ExecuteBehavior device="arm" behavior="home"/>
+    </Parallel>
+  </BehaviorTree>
+
+  <!-- The arm is not named, so it may not move. -->
+  <BehaviorTree ID="KneeOnly">
+    <ExecuteBehavior device="my_knee" behavior="curl" inputs="cycles=2"/>
+  </BehaviorTree>
+
+  <!-- At the same time. It goes on when both have ended. -->
+  <BehaviorTree ID="Both">
+    <Sequence>
+      <SubTree ID="Home"/>
+      <Parallel>
+        <ExecuteBehavior device="my_knee" behavior="curl" inputs="cycles=2"/>
+        <ExecuteBehavior device="arm" behavior="curl" duration="8"/>
+      </Parallel>
+      <SubTree ID="Home"/>
+    </Sequence>
+  </BehaviorTree>
+
+</root>

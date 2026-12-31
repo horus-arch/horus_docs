@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<robot name="my_knee">
+  <link name="thigh" />
+  <link name="shank" />
+  <joint name="right_knee_sagittal" type="revolute">
+    <parent link="thigh" />
+    <child link="shank" />
+    <axis xyz="0 1 0" />
+    <limit effort="40.0" lower="0.0" upper="1.9" velocity="3.0" />
+  </joint>
+</robot>

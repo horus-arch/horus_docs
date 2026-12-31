@@ -1,0 +1,8 @@
+title: My joint angles
+description: The demo, with another method for the joint angles of the person.
+base: demo
+
+settings:
+  /human/joint_angles:
+    method:
+      type: my_study/SameHeading

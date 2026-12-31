@@ -1,0 +1,5 @@
+# The settings of the sensor. HORUS does not read them: only the driver does.
+/**:
+  ros__parameters:
+    muscles: [right_rectus_femoris, right_biceps_femoris]
+    sample_rate: 1000.0    # [Hz]

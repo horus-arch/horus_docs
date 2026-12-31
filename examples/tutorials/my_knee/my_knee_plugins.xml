@@ -1,0 +1,5 @@
+<library path="my_knee">
+  <class name="my_knee/KneeSystem" type="my_knee::KneeSystem" base_class_type="hardware_interface::SystemInterface">
+    <description>The driver of the knee: one joint in position, and the load cell of its strap.</description>
+  </class>
+</library>

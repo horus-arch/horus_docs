@@ -1,0 +1,40 @@
+# Checks run before every commit and in CI (lint workflow), as in horus.
+#
+#     pip install pre-commit && pre-commit install     # once per clone
+#     pre-commit run -a                                # every file
+#
+# The Python style is the HORUS one: the horus-ruff hook published by the horus repo.
+exclude: '\.(png|ico|svg)$'
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+        args: ["--unsafe"] # mkdocs.yml uses !!python tags
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.1
+    hooks:
+      - id: codespell
+        additional_dependencies: [tomli]
+        args: [--toml=pyproject.toml]
+
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.31.1
+    hooks:
+      - id: check-github-workflows
+
+  - repo: https://github.com/horus-arch/horus
+    rev: 0.0.1
+    hooks:
+      - id: horus-ruff

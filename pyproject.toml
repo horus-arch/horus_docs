@@ -1,0 +1,4 @@
+# codespell config for the HORUS documentation (the same word list as horus).
+[tool.codespell]
+skip = "*.png,*.ico,*.svg,./site/*,./docs/api/*,./.git/*,./.venv/*,./macros/cache/*"
+ignore-words-list = "ros,rosdep,anc,vas,pase,mot"

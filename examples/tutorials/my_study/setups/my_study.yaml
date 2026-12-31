@@ -1,0 +1,20 @@
+title: My study
+description: The demo with a behavior, a sensor and a protocol of its own.
+base: demo    # everything of the setup demo, except what follows
+
+devices:
+  exo:
+    behaviors:
+      - config/behaviors.yaml                                      # of the device
+      - $(find-pkg-share my_study)/config/behaviors.yaml           # of this study
+
+sensors:
+  person: null    # not the simulated sensors of the demo
+  emg: {package: my_study, executable: emg_driver.py, config: config/emg.yaml}
+
+human: [model, emg]    # the nodes about the person that this study needs
+
+protocols:
+  files: [trees/study.xml]
+  start:
+    - MyTrial: {recovery: BackHome, needs: [/human/emg/mvc]}

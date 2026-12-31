@@ -1,0 +1,64 @@
+# Build the documentation site from the horus code: on every change here, weekly, and by hand.
+# Every run keeps the site as a downloadable artifact. It is published to GitHub Pages only while
+# this repository is public (Pages needs a public repository on a free plan).
+name: docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * 0" # Sundays 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      # The code the API and package pages are generated from. While horus is private, the
+      # HORUS_READ_TOKEN secret (a fine-grained token with read access to horus contents) lets this
+      # job clone it; once horus is public, no token is needed and the secret can be deleted.
+      - uses: actions/checkout@v4
+        with:
+          repository: horus-arch/horus
+          ref: main
+          path: src/horus
+          token: ${{ secrets.HORUS_READ_TOKEN || github.token }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build
+        run: |
+          sudo apt-get install -y doxygen
+          pip install -r requirements.txt
+          HORUS_SRC=src/horus mkdocs build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: >-
+      !github.event.repository.private && github.ref == 'refs/heads/main' &&
+      github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

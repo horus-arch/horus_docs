@@ -1,0 +1,33 @@
+title: My knee
+description: One knee in position, with a load cell in its strap.
+
+devices:
+  my_knee:
+    package: my_knee
+    power_at_start: false    # connected with the actuators off, until the operator switches them on
+    off_after_stop: never    # or a time [s]: so long after a stop the actuators go off
+    calibration:
+      strap_zero:                     # the load cell without load
+        type: horus_device_calibration/Zero
+        interface: force.z
+        names: [strap]
+        duration: 2.0
+        tolerance: 1.0                # more change than this while it collects is refused [N]
+        hint: The strap is open, and nothing pulls on it.
+      knee_range:                     # how far the knee of the subject bends
+        type: horus_device_calibration/Range
+        interface: position
+        names: [right_knee_sagittal]
+        until_done: true              # until the operator presses Done
+        limit_max: highest            # the least stays that of the device: a straight knee, where `home` is
+        hint: Bend the knee as far as the subject takes it, then press Done.
+
+human: [model]    # the nodes about the person. With sensors also emg, imus, joint_angles
+
+protocols:
+  files: [trees/my_knee.xml]
+  start:
+    - Home: {record: false}
+    - Curl: {recovery: GoHome, needs: [/devices/my_knee/calibration/strap_zero]}
+    - KneeRange
+    - Manual

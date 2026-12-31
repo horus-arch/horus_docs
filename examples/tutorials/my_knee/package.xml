@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>my_knee</name>
+  <version>0.0.1</version>
+  <description>A knee exoskeleton for HORUS: the example of the guide to set up a device.</description>
+  <maintainer email="me@example.com">Me</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <exec_depend>horus_bringup</exec_depend>
+  <exec_depend>horus_sim</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

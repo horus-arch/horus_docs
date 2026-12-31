@@ -1,0 +1,22 @@
+title: My torque
+description: The simulated exoskeleton with gravity, and a motor in torque in every joint.
+base: demo
+
+devices:
+  exo:
+    arguments: {hw: mujoco}            # physics: without it a torque moves nothing
+    simulation: mujoco_ros2_control
+    controllers: [config/controllers.yaml, config/torque_control.yaml]
+    start: [joint_state_broadcaster, safety_controller]
+    load: [gravity_compensation, pid_controller]    # they run only while a behavior needs them
+    behaviors: [config/behaviors.yaml, $(find-pkg-share my_study)/config/torque_behaviors.yaml]
+
+sensors: null    # only the device
+human: [model]
+
+protocols:
+  files: [trees/my_torque.xml]
+  start:
+    - Home
+    - Walk
+    - Help

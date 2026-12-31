@@ -1,0 +1,24 @@
+title: My knee, with EMG
+description: The knee, and two muscles of the thigh of the person who wears it.
+base: my_knee    # everything of the setup my_knee, except what follows
+
+sensors:
+  emg: {package: my_study, executable: emg_driver.py, config: config/emg.yaml}
+
+human: [model, emg]
+
+protocols:
+  start:
+    - Home: {record: false}
+    - Curl: {recovery: GoHome, needs: [/devices/my_knee/calibration/strap_zero, /human/emg/mvc]}
+    - KneeRange
+    - Manual
+
+settings:
+  /human/emg:
+    source: /sensors/emg/emg    # topic with the raw data
+    calibrations: [mvc]
+    mvc:
+      type: horus_human/EmgMvc
+      duration: 3.0
+      hint: Stretch the knee against the hand of the operator, as hard as you can.

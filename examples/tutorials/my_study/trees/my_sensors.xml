@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<root BTCPP_format="4">
+
+  <!-- Every recording is equally long. -->
+  <BehaviorTree ID="TenSeconds">
+    <Sleep msec="10000"/>
+  </BehaviorTree>
+
+</root>

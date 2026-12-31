@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<root BTCPP_format="4">
+
+  <BehaviorTree ID="Home">
+    <ExecuteBehavior behavior="home"/>
+  </BehaviorTree>
+
+  <!-- A pulse at the start and at the end, for a camera or a force plate that records by itself. -->
+  <BehaviorTree ID="WalkWithTrigger">
+    <Sequence>
+      <ExecuteBehavior behavior="home"/>
+      <SendTrigger/>
+      <ExecuteBehavior behavior="walk" duration="6"/>
+      <SendTrigger/>
+      <ExecuteBehavior behavior="home"/>
+    </Sequence>
+  </BehaviorTree>
+
+</root>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>my_study</name>
+  <version>0.0.1</version>
+  <description>The package of the HORUS tutorials: one small part of each kind that can be added.</description>
+  <maintainer email="me@example.com">Me</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>horus_bt</depend>
+  <depend>horus_calibration_core</depend>
+  <depend>horus_estimators</depend>
+  <depend>horus_generator_core</depend>
+  <depend>human_msgs</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <exec_depend>horus_commander</exec_depend>
+  <exec_depend>horus_bringup</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

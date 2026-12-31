@@ -1,0 +1,30 @@
+# The answers of `horus new`. Run it on this folder to change them.
+answers:
+  name: my_knee
+  model: urdf/my_knee_model.urdf
+  title: My knee
+  author: Me
+  email: me@example.com
+  license: MIT
+  arguments: {}
+  command: position
+  on_idle: 0.0
+  on_stop: 0.0
+  driver: my_knee/KneeSystem
+  rate: 500
+  joints:
+    right_knee_sagittal:
+      urdf: kneeR
+      stiffness: null
+      damping: null
+  poses:
+    home: {}
+files:
+  CMakeLists.txt: 561a0a237dcc57fc
+  package.xml: 2ac435ddd4d170e3
+  urdf/my_knee.urdf.xacro: 7cee184e81ae2762
+  config/controllers.yaml: beaa06fda537d8a8
+  config/behaviors.yaml: d21f581a67311560
+  trees/my_knee.xml: 6eab1d5d5da3a646
+  setups/my_knee.yaml: a65e117ef2ff5222
+  urdf/my_knee_model.urdf: e7e5415103f5f2d4

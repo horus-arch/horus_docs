@@ -1,0 +1,13 @@
+title: My step
+description: The person starts each swing of the knee with a muscle.
+base: my_study
+
+protocols:
+  files: [trees/my_step.xml]
+  start:
+    - Home: {record: false}
+    - MuscleSwings: {recovery: Home, needs: [/human/emg/mvc]}
+
+settings:
+  /horus/supervisor:
+    leaf_plugins: [my_study_steps]    # the library with the step

@@ -1,0 +1,87 @@
+# HORUS documentation site. MkDocs Material. Kept buildable by Zensical: only
+# plugins Zensical supports, no theme overrides, generated pages only from macros.
+site_name: HORUS
+site_description: Human Oriented Robotic Unified System, a ROS 2 framework for human-interacting robots
+site_url: https://horus-arch.github.io/horus_docs/
+repo_name: horus-arch/horus
+repo_url: https://github.com/horus-arch/horus
+edit_uri: https://github.com/horus-arch/horus_docs/edit/main/docs/
+copyright: "&copy; 2026 HORUS"
+
+theme:
+  name: material
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+  font:
+    text: IBM Plex Sans
+    code: IBM Plex Mono
+  palette: # dark by default, light from the switch in the header
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.path
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy
+    - content.action.edit
+
+extra_css:
+  - assets/stylesheets/horus.css
+
+plugins:
+  - search
+  - awesome-nav
+  - macros: # macros/main.py: the API, the contract, the package pages and api() from the horus code
+      module_name: macros/main
+      on_error_fail: true
+      on_undefined: strict
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.snippets: # the code of the tutorials is shown from its files
+      base_path: !relative $config_dir/examples
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - toc:
+      permalink: true
+
+# Any warning fails the build.
+strict: true
+validation:
+  links:
+    absolute_links: relative_to_docs
+    anchors: warn
+    unrecognized_links: warn
+  nav:
+    omitted_files: warn
+    absolute_links: warn

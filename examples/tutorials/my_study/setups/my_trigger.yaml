@@ -1,0 +1,19 @@
+title: My trigger
+description: The demo, and a box that gives a pulse when a protocol asks for one.
+base: demo
+
+sensors:
+  pulse_box:
+    package: my_study
+    executable: pulse_box.py
+    lifecycle: false    # a program that just runs
+
+protocols:
+  files: [trees/my_trigger.xml]
+  start:
+    - Home: {record: false}
+    - WalkWithTrigger
+
+settings:
+  /horus/supervisor:
+    triggers: [/sensors/pulse_box/send_trigger]    # who gets the pulse

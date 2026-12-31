@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<root BTCPP_format="4">
+
+  <BehaviorTree ID="Home">
+    <ExecuteBehavior behavior="home"/>
+  </BehaviorTree>
+
+  <!-- Three times: wait for the person, and swing the knee. -->
+  <BehaviorTree ID="MuscleSwings">
+    <Sequence>
+      <ExecuteBehavior behavior="home"/>
+      <Repeat num_cycles="3">
+        <Sequence>
+          <WaitForMuscle muscle="right_rectus_femoris" above="0.6" within="20"/>
+          <ExecuteBehavior behavior="swing" inputs="amplitude=0.2" duration="3"/>
+        </Sequence>
+      </Repeat>
+      <ExecuteBehavior behavior="home"/>
+    </Sequence>
+  </BehaviorTree>
+
+</root>

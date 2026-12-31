@@ -1,0 +1,17 @@
+/**/controller_manager:
+  ros__parameters:
+    update_rate: 500    # of the control loop [Hz]
+    # The safety controller applies the limits. This one would switch it off at a limit instead.
+    enforce_command_limits: false
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+# The only controller that commands the device. The range, the speed and the torque of each joint
+# are those of the description. After a stop, and while no behavior moves a joint:
+# `on_stop: keep`: it keeps its position. See horus_control.
+/**/safety_controller:
+  ros__parameters:
+    type: horus_control/SafetyController
+    commands:
+      - right_knee_sagittal/position
+    right_knee_sagittal/position: {on_stop: keep}

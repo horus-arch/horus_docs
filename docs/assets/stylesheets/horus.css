@@ -1,0 +1,170 @@
+/* HORUS: the colors, fonts and landing page of the first HORUS site. Two schemes, switched from
+   the header: dark (slate, the default) and light (default), its inverse, header and hero included;
+   the white logo is inverted to black in the light scheme. */
+
+/* -- colors ------------------------------------------------------------------------------------ */
+[data-md-color-scheme="slate"] {
+  --md-hue: 215;
+  --md-default-bg-color: #05080c;
+  --md-default-fg-color: #f3f7fb;
+  --md-default-fg-color--light: #d9e2ec;
+  --md-default-fg-color--lighter: #8798aa;
+  --md-default-fg-color--lightest: #1b2735;
+  --md-accent-fg-color: #8fc1f0;
+  --md-typeset-color: #d9e2ec;
+  --md-typeset-a-color: #7db4ea;
+  --md-code-bg-color: #0a1119;
+  --md-code-fg-color: #d9e2ec;
+  --md-mermaid-node-bg-color: #13243a;
+  --md-mermaid-node-fg-color: #e8eef6;
+  --md-mermaid-edge-color: #7fa7d4;
+  --md-mermaid-label-bg-color: #0b1119;
+  --md-mermaid-label-fg-color: #c9d6e4;
+  /* HORUS variables, used below */
+  --horus-heading: #f3f7fb;
+  --horus-border: #1b2735;
+  --horus-border-muted: #141e2a;
+  --horus-surface: #0b131d;
+  --horus-surface-head: #0f1c2b;
+  --horus-section: #8fc1f0;
+  --horus-inline-code: #a6cdf3;
+  --horus-inline-code-border: #1c2d42;
+  --horus-muted: #8798aa;
+  --horus-card-hover: #2f5f8f;
+  --horus-shadow: rgba(0, 0, 0, .5);
+  /* the header, tabs, footer and hero */
+  --md-primary-fg-color: #05080c;
+  --md-primary-bg-color: #e6edf5;
+  --md-footer-bg-color: #05080c;
+  --md-footer-bg-color--dark: #05080c;
+  --horus-bar-border: #1b2735;
+  --horus-tab-active: #7db4ea;
+  --horus-hero-bg:
+    radial-gradient(80% 120% at 100% 0%, rgba(91, 155, 213, .22), transparent 55%),
+    radial-gradient(60% 90% at 0% 100%, rgba(31, 95, 153, .25), transparent 60%),
+    linear-gradient(160deg, #0b1522, #05080c 70%);
+  --horus-hero-border: #1a2a3c;
+  --horus-hero-text: #c7d4e2;
+  --horus-hero-strong: #f3f7fb;
+  --horus-hero-eyebrow: #8fc1f0;
+  --horus-badge-border: #2a4566;
+  --horus-badge-text: #b9d5f2;
+  --horus-badge-bg: rgba(16, 35, 58, .6);
+  --horus-logo-filter: none;
+}
+[data-md-color-scheme="default"] {
+  --md-accent-fg-color: #2f78c4;
+  --md-typeset-a-color: #1f62a8;
+  --md-code-bg-color: #f3f6fa;
+  --horus-heading: #0b1522;
+  --horus-border: #d5dee8;
+  --horus-border-muted: #e4eaf1;
+  --horus-surface: #f7f9fc;
+  --horus-surface-head: #eaf1f8;
+  --horus-section: #1f62a8;
+  --horus-inline-code: #174a80;
+  --horus-inline-code-border: #d5dee8;
+  --horus-muted: #4d5d6e;
+  --horus-card-hover: #7fa7d4;
+  --horus-shadow: rgba(16, 35, 58, .12);
+  /* the header, tabs, footer and hero, inverted */
+  --md-primary-fg-color: #ffffff;
+  --md-primary-bg-color: #0b1522;
+  --md-footer-bg-color: #f3f6fa;
+  --md-footer-bg-color--dark: #eaf0f6;
+  --md-footer-fg-color: #0b1522;
+  --md-footer-fg-color--light: #4d5d6e;
+  --md-footer-fg-color--lighter: #6b7b8c;
+  --horus-bar-border: #e4eaf1;
+  --horus-tab-active: #1f62a8;
+  --horus-hero-bg:
+    radial-gradient(80% 120% at 100% 0%, rgba(91, 155, 213, .22), transparent 55%),
+    radial-gradient(60% 90% at 0% 100%, rgba(127, 167, 212, .22), transparent 60%),
+    linear-gradient(160deg, #eef4fa, #ffffff 70%);
+  --horus-hero-border: #d5dee8;
+  --horus-hero-text: #33475b;
+  --horus-hero-strong: #0b1522;
+  --horus-hero-eyebrow: #1f62a8;
+  --horus-badge-border: #b9cde2;
+  --horus-badge-text: #174a80;
+  --horus-badge-bg: rgba(234, 241, 248, .8);
+  --horus-logo-filter: invert(1);
+}
+:root {
+  --md-mermaid-font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+/* -- chrome ------------------------------------------------------------------------------------ */
+.md-header { background: var(--md-primary-fg-color); box-shadow: none;
+  border-bottom: 1px solid var(--horus-bar-border); }
+.md-header__button.md-logo img { height: 34px; filter: var(--horus-logo-filter); }
+.md-header__title { visibility: hidden; }          /* the logo carries the name */
+.md-tabs { background: var(--md-primary-fg-color); border-bottom: 1px solid var(--horus-bar-border); }
+.md-tabs__link { font-size: .78rem; opacity: .85; }
+.md-tabs__item--active .md-tabs__link { color: var(--horus-tab-active); }
+.md-sidebar--primary { border-right: 1px solid var(--horus-border-muted); }
+.md-nav__item--section > .md-nav__link { color: var(--horus-section); text-transform: uppercase;
+  letter-spacing: .08em; font-size: .62rem; font-weight: 600; }
+.md-nav__link--active { color: var(--md-typeset-a-color); }
+
+/* -- text -------------------------------------------------------------------------------------- */
+.md-typeset h1 { font-weight: 700; color: var(--horus-heading); letter-spacing: -0.01em; }
+.md-typeset h2 { font-weight: 700; color: var(--horus-heading); letter-spacing: -0.01em;
+  padding-top: .6rem; border-top: 1px solid var(--horus-border-muted); margin-top: 2.2rem; }
+.md-typeset h3 { font-weight: 600; color: var(--horus-heading); }
+
+/* -- code, tables, notes ----------------------------------------------------------------------- */
+.md-typeset pre > code { border: 1px solid var(--horus-border); border-radius: 10px; }
+.md-typeset :not(pre) > code { background: var(--horus-surface-head); border-radius: 5px;
+  border: 1px solid var(--horus-inline-code-border); color: var(--horus-inline-code); }
+.md-typeset table:not([class]) { border: 1px solid var(--horus-border); border-radius: 10px;
+  overflow: hidden; }
+.md-typeset table:not([class]) th { background: var(--horus-surface-head); color: var(--horus-section);
+  text-transform: uppercase; font-size: .62rem; letter-spacing: .06em; }
+.md-typeset .admonition, .md-typeset details { background: var(--horus-surface); border-radius: 10px; }
+
+/* -- diagrams: every mermaid figure sits on a card --------------------------------------------- */
+.md-typeset .mermaid { border: 1px solid var(--horus-border); border-radius: 16px;
+  padding: 26px 18px; margin: 1.6rem 0; background: var(--horus-surface); }
+[data-md-color-scheme="slate"] .md-typeset .mermaid {
+  background: radial-gradient(120% 90% at 50% 0%, rgba(79, 143, 209, .10), transparent 60%), #080d14;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+
+/* -- landing page ------------------------------------------------------------------------------- */
+.horus-hero {
+  border-radius: 20px; padding: 42px 38px; margin: .5rem 0 2rem;
+  border: 1px solid var(--horus-hero-border); background: var(--horus-hero-bg);
+  display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+}
+.horus-hero img.hero-logo { width: min(360px, 80%); margin-bottom: 14px;
+  filter: var(--horus-logo-filter); }
+.horus-hero img.hero-body { height: 440px; width: auto; }   /* the exoskeleton on the right */
+@media (max-width: 960px) {
+  .horus-hero { grid-template-columns: 1fr; }
+  .horus-hero img.hero-body { display: none; }
+}
+.md-typeset .horus-hero p { color: var(--horus-hero-text); font-size: 1.05em; max-width: 56ch; margin: 0 0 18px; }
+.md-typeset .horus-hero strong { color: var(--horus-hero-strong); }
+.horus-hero .eyebrow { font: 500 .66rem var(--md-code-font-family); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--horus-hero-eyebrow); margin-bottom: 10px; }
+.horus-hero .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.horus-hero .badge { font: 500 .62rem var(--md-code-font-family); padding: 4px 10px;
+  border-radius: 99px; border: 1px solid var(--horus-badge-border); color: var(--horus-badge-text);
+  background: var(--horus-badge-bg); }
+.horus-hero .md-button { border-radius: 10px; margin-right: 10px; }
+.md-typeset .horus-hero .md-button--primary { background: #2f78c4; border-color: #2f78c4; color: #fff; }
+.md-typeset .horus-hero .md-button:not(.md-button--primary) { border-color: #2f78c4;
+  color: var(--horus-badge-text); }
+.md-content:has(.horus-hero) h1 { display: none; }
+.md-content:has(.horus-hero) .md-content__button { display: none; }
+
+/* -- cards ------------------------------------------------------------------------------------- */
+.md-typeset .grid.cards > ul > li { background: var(--horus-surface); border-radius: 14px;
+  border: 1px solid var(--horus-border);
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.md-typeset .grid.cards > ul > li:hover { transform: translateY(-2px);
+  border-color: var(--horus-card-hover); box-shadow: 0 12px 28px var(--horus-shadow); }
+.md-typeset .grid.cards .twemoji { color: #5b9bd5; }
+.md-typeset .grid.cards p { color: var(--horus-muted); }
+.md-typeset .grid.cards strong { color: var(--horus-heading); }

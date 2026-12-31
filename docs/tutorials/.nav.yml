@@ -1,0 +1,19 @@
+nav:
+  - index.md
+  - Use HORUS:
+      - Calibrate a Subject: a_subject.md
+      - Record and Read a Trial: a_trial.md
+      - Record Only Sensors: only_sensors.md
+      - Run a Study from Python: a_study_from_python.md
+      - Simulate a Person: a_simulated_person.md
+      - Send a Trigger: a_trigger.md
+  - Set Up:
+      - Add a Sensor: a_new_sensor.md
+      - Write a Protocol: a_new_protocol.md
+      - A Device in Torque: a_device_in_torque.md
+      - Two Devices: two_devices.md
+  - Write a Plugin:
+      - Generator: a_new_generator.md
+      - Calibration: a_new_calibration.md
+      - Step of a Protocol: a_new_step.md
+      - Joint Angle Method: a_joint_angle_method.md
